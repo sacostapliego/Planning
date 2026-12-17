@@ -1,0 +1,35 @@
+/* ── Page 2 · Letter ────────────────────────────────────────── */
+#letter {
+  --paper: #f5eedc;
+  --paper-ink: #3a2e22;
+  --paper-line: rgba(110, 82, 50, 0.45);
+
+  /* One flat cream, same as this page's Safari bar colour (letter.js). */
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+/* Thin double rule inset from the edges. */
+.paper-frame {
+  position: absolute;
+  inset: max(18px, env(safe-area-inset-top)) 16px calc(env(safe-area-inset-bottom) + 52px);
+  border: 1px solid var(--paper-line);
+  pointer-events: none;
+}
+.paper-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 0.5px solid var(--paper-line);
+}
+
+.letter { padding: 0 12px; }
+.letter p {
+  font-family: "Dancing Script", "Snell Roundhand", "Apple Chancery", cursive;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 0 0 0.9em;
+}
+.letter .greeting { font-size: 32px; font-weight: 600; margin-bottom: 0.6em; }
+.letter .signoff { margin-top: 1.4em; text-align: right; font-size: 28px; }

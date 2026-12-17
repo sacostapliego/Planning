@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Friday the 18th//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:dinner-20261218@friday-the-18th
+DTSTAMP:20261217T000000Z
+DTSTART:20261218T180000
+DTEND:20261218T194500
+SUMMARY:Dinner · Il Giallo
+LOCATION:Il Giallo Osteria & Bar\, 5920 Roswell Rd\, Suite B-118\, Sandy Springs\, GA 30328
+DESCRIPTION:Menu: https://ilgialloatl.com/wp-content/uploads/2026/10/IL-GIALLO-FULL-MENU-1026-1.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:skating-20261218@friday-the-18th
+DTSTAMP:20261217T000000Z
+DTSTART:20261218T200000
+DTEND:20261218T220000
+SUMMARY:Ice Skating · The Roof at Ponce City Market
+LOCATION:The Roof at Ponce City Market\, 675 Ponce De Leon Ave NE\, Atlanta\, GA 30308
+DESCRIPTION:After dinner. More info: https://poncecityroof.com/holidays-2026
+END:VEVENT
+END:VCALENDAR

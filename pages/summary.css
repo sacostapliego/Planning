@@ -1,0 +1,25 @@
+/* ── Last page · Summary ────────────────────────────────────── */
+#summary { background: var(--bg); }
+
+.timeline { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--hairline); }
+.timeline li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.timeline .t { font-size: 15px; color: var(--muted); padding-top: 2px; }
+.timeline strong { display: block; font-size: 19px; font-weight: 600; }
+.timeline span { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+.timeline a { display: inline-block; margin-top: 8px; font-size: 15px; color: #0066cc; text-decoration: none; }
+
+.text-btn {
+  display: block;
+  margin: 28px auto 0;
+  border: 0;
+  background: none;
+  font: 400 15px/1 var(--sans);
+  color: var(--muted);
+  padding: 12px;
+}

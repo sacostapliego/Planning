@@ -1,0 +1,195 @@
+/* Shared styles. Page-specific styles live next to each page in /pages. */
+:root {
+  --bg: #fbfbfd;
+  --ink: #1d1d1f;
+  --muted: #86868b;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: ui-serif, "New York", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000; /* matches the first page; app.js updates it per page */
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+/* ── Horizontal swipe deck (native scroll-snap) ─────────────── */
+.deck {
+  display: flex;
+  height: 100dvh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  transition: opacity 0.6s var(--ease);
+}
+.deck::-webkit-scrollbar { display: none; }
+.booting .deck { opacity: 0; transition: none; }
+
+.panel {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  display: flex;
+  padding:
+    max(48px, env(safe-area-inset-top))
+    28px
+    calc(env(safe-area-inset-bottom) + 72px);
+}
+.panel-inner { position: relative; margin: auto; width: 100%; max-width: 420px; }
+
+/* ── Entrance animation, staggered per element (--i set in JS) ─ */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+.in-view .reveal { opacity: 1; transform: none; }
+
+/* ── Type ───────────────────────────────────────────────────── */
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h2 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.actions { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.pill {
+  display: block;
+  text-align: center;
+  padding: 15px 20px;
+  border-radius: 980px;
+  font: 500 17px/1 var(--sans);
+  text-decoration: none;
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.05);
+  border: 0;
+}
+.pill.primary { background: var(--ink); color: var(--bg); }
+.pill:active { opacity: 0.7; }
+
+/* ── Photo pages + liquid glass (dinner, skating) ───────────── */
+/* Each page sets --photo in its own CSS file. */
+#dinner, #skating {
+  background: #111 var(--photo) center / cover no-repeat;
+}
+/* Fade the top and bottom of the photo into --chrome (the page's Safari bar
+   colour, set in its CSS file) so photo and bars read as one surface,
+   and darken it a touch so the glass has something to sit on. */
+#dinner::before, #skating::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--chrome) 0%, transparent 16%, transparent 80%, var(--chrome) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+.glass-card {
+  position: relative;
+  margin: auto;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 24px 24px;
+  border-radius: 32px;
+  color: #fff;
+  text-align: center;
+  /* The glass: blur + boost colour of what's behind, dark tint for contrast. */
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(0, 0, 0, 0.12) 100%),
+              rgba(28, 24, 22, 0.32);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),     /* top edge highlight */
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+/* Soft specular sheen across the top of the glass. */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+.glass-card > * { position: relative; }
+
+.glass-card h2 { font-size: 36px; line-height: 1.1; }
+.glass-card .sub { margin: 10px 0 0; font-size: 17px; line-height: 1.4; color: rgba(255, 255, 255, 0.85); }
+
+.glass-details { margin: 24px 0 0; text-align: left; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.glass-details > div {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.glass-details dt { font-size: 15px; color: rgba(255, 255, 255, 0.7); }
+.glass-details dd { margin: 0; font-size: 17px; line-height: 1.4; }
+
+.glass-card .actions { margin-top: 24px; }
+.glass-pill {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-shadow: none;
+}
+.glass-pill.primary { background: rgba(255, 255, 255, 0.92); color: #1d1d1f; border-color: transparent; }
+
+/* ── Page dots (colour follows the current page's theme) ────── */
+.dots {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.dots button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.18);
+  transition: width 0.35s var(--ease), background 0.35s var(--ease);
+}
+.dots button[aria-current="true"] { width: 18px; background: var(--ink); }
+[data-theme="dark"] .dots button { background: rgba(255, 255, 255, 0.35); }
+[data-theme="dark"] .dots button[aria-current="true"] { background: #fff; }
+
+/* Reduce Motion (iOS Settings → Accessibility → Motion):
+   keep the handwriting, drop the sliding movement. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; }
+}

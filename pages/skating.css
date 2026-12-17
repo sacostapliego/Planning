@@ -1,0 +1,6 @@
+/* ── Page 4 · Ice skating ───────────────────────────────────── */
+/* Card styling is shared: see "Photo pages + liquid glass" in styles.css. */
+#skating {
+  --photo: url("../Imges/ponce-city.jpg");
+  --chrome: #0b1330; /* keep in step with `chrome` in skating.js */
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <!-- Opened from a Home Screen icon: full screen, photos run under the status bar -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Friday">
+  <title>Friday the 18th</title>
+
+  <!-- Link preview (iMessage). og:image must be an absolute URL to a PNG/JPG
+       (~1200×630) once the site is live, e.g. https://USERNAME.github.io/REPO/preview.jpg -->
+  <meta property="og:title" content="Friday the 18th">
+  <meta property="og:description" content="Swipe through — you're invited.">
+  <!-- <meta property="og:image" content="https://USERNAME.github.io/REPO/preview.jpg"> -->
+
+  <!-- Cursive font for the letter page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages/welcome.css">
+  <link rel="stylesheet" href="pages/letter.css">
+  <link rel="stylesheet" href="pages/dinner.css">
+  <link rel="stylesheet" href="pages/skating.css">
+  <link rel="stylesheet" href="pages/summary.css">
+</head>
+<body class="booting" data-theme="dark">
+  <!-- Pages are built from the files in /pages, in the order listed below. -->
+  <main class="deck" id="deck"></main>
+  <nav class="dots" id="dots" aria-label="Pages"></nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/vara@1.4.1/lib/vara.min.js"></script>
+  <script src="core.js"></script>
+
+  <script src="pages/welcome.js"></script>
+  <script src="pages/letter.js"></script>
+  <script src="pages/dinner.js"></script>
+  <script src="pages/skating.js"></script>
+  <script src="pages/summary.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

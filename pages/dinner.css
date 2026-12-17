@@ -1,0 +1,6 @@
+/* ── Page 3 · Dinner ────────────────────────────────────────── */
+/* Card styling is shared: see "Photo pages + liquid glass" in styles.css. */
+#dinner {
+  --photo: url("../Imges/ilgiallo.jpg");
+  --chrome: #1c1612; /* keep in step with `chrome` in dinner.js */
+}
